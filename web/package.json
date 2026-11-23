@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -19,6 +21,8 @@
     "@tanstack/react-query-devtools": "^5.104.5",
     "axios": "^1.20.0",
     "date-fns": "^4.4.0",
+    "mobx": "^7.1.7",
+    "mobx-react-lite": "^5.1.4",
     "react": "^19.2.8",
     "react-calendar": "^6.0.1",
     "react-dom": "^19.2.8",
@@ -56,7 +60,7 @@
       "eslint --fix --max-warnings=0",
       "prettier --write"
     ],
-    "*.{json,md,css}": "prettier --write"
+    "*.{json,md,css,scss,html}": "prettier --write"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true
