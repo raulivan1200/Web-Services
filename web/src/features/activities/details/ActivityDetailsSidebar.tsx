@@ -32,7 +32,7 @@ export default function ActivityDetailsSidebar() {
             <List sx={{ display: 'flex', flexDirection: 'column' }}>
               <ListItem>
                 <ListItemAvatar>
-                  <Avatar alt={'attendee name'} src={'/assets/user.png'} />
+                  <Avatar alt={'attendee name'} src={'/images/user.png'} />
                 </ListItemAvatar>
                 <ListItemText>
                   <Typography variant="h6">Bob</Typography>

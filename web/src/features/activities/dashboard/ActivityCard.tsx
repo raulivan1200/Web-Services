@@ -50,7 +50,7 @@ export default function ActivityCard({ activity }: Props) {
             <Chip label={label} color={color} sx={{ borderRadius: 2 }} />
           )}
           {isCancelled && (
-            <Chip label="Canceller" color="error" sx={{ borderRadius: 2 }} />
+            <Chip label="Cancelled" color="error" sx={{ borderRadius: 2 }} />
           )}
         </Box>
       </Box>

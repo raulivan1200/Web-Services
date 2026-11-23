@@ -1,15 +1,18 @@
-import { Box, Button, Paper, TextField, Typography } from '@mui/material'
+import { Alert, Box, Button, Paper, TextField, Typography } from '@mui/material'
 import { useActivities } from '../../../lib/hooks/useActivities'
 import { useNavigate, useParams } from 'react-router'
+import { useState } from 'react'
 
 export default function ActivityForm() {
   const { id } = useParams()
   const { updateActivity, createActivity, activity, isLoadingActivity } =
     useActivities(id)
   const navigate = useNavigate()
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    setErrorMessage(null)
 
     const formData = new FormData(event.currentTarget)
     const data: { [key: string]: FormDataEntryValue } = {}
@@ -18,13 +21,35 @@ export default function ActivityForm() {
     })
 
     if (activity) {
-      data.id = activity.id
-      await updateActivity.mutateAsync(data as unknown as Activity)
-      navigate(`/activities/${activity.id}`)
+      if (!activity.id) {
+        setErrorMessage('Cannot update activity: ID is null.')
+        return
+      }
+      try {
+        await updateActivity.mutateAsync({
+          ...activity,
+          ...data,
+        } as unknown as Activity)
+        navigate(`/activities/${activity.id}`)
+      } catch (error) {
+        console.error('Failed to update activity:', error)
+        setErrorMessage('Failed to update activity. Please try again.')
+      }
     } else {
       createActivity.mutate(data as unknown as Activity, {
-        onSuccess: (id) => {
-          navigate(`/activities/${id}`)
+        onSuccess: (newId) => {
+          if (!newId) {
+            console.error(
+              'Activity created, but no ID was returned from server.',
+            )
+            navigate('/activities')
+            return
+          }
+          navigate(`/activities/${newId}`)
+        },
+        onError: (error) => {
+          console.error('Failed to create activity:', error)
+          setErrorMessage('Failed to create activity. Please try again.')
         },
       })
     }
@@ -32,8 +57,32 @@ export default function ActivityForm() {
 
   if (isLoadingActivity) return <Typography>Loading...</Typography>
 
+  if (id && !activity) {
+    return (
+      <Paper sx={{ borderRadius: 3, padding: 3, textAlign: 'center' }}>
+        <Typography variant="h5" color="error" gutterBottom>
+          Activity not found
+        </Typography>
+        <Button
+          type="button"
+          variant="contained"
+          color="primary"
+          onClick={() => navigate('/activities')}
+          sx={{ mt: 2 }}
+        >
+          Return to activities
+        </Button>
+      </Paper>
+    )
+  }
+
   return (
     <Paper sx={{ borderRadius: 3, padding: 3 }}>
+      {errorMessage && (
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {errorMessage}
+        </Alert>
+      )}
       <Typography variant="h5" gutterBottom color="primary">
         {activity ? 'Manage activity' : 'Create activity'}
       </Typography>
@@ -68,7 +117,9 @@ export default function ActivityForm() {
         <TextField name="city" label="City" defaultValue={activity?.city} />
         <TextField name="venue" label="Venue" defaultValue={activity?.venue} />
         <Box sx={{ display: 'flex', justifyContent: 'end', gap: 3 }}>
-          <Button color="inherit">Cancel</Button>
+          <Button type="button" color="inherit" onClick={() => navigate(-1)}>
+            Cancel
+          </Button>
           <Button
             type="submit"
             color="success"

@@ -1,5 +1,5 @@
-import { Grid, Typography } from '@mui/material'
-import { useParams } from 'react-router'
+import { Box, Button, Grid, Typography } from '@mui/material'
+import { Link, useParams } from 'react-router'
 import { useActivities } from '../../../lib/hooks/useActivities'
 import ActivityDetailsHeader from './ActivityDetailsHeader'
 import ActivityDetailsInfo from './ActivityDetailsInfo'
@@ -11,7 +11,23 @@ export default function ActivityDetailPage() {
   const { activity, isLoadingActivity } = useActivities(id)
 
   if (isLoadingActivity) return <Typography>Loading...</Typography>
-  if (!activity) return <Typography>Activity not found</Typography>
+  if (!activity)
+    return (
+      <Box sx={{ p: 4, textAlign: 'center' }}>
+        <Typography variant="h5" color="error" gutterBottom>
+          Activity not found
+        </Typography>
+        <Button
+          component={Link}
+          to="/activities"
+          variant="contained"
+          color="primary"
+          sx={{ mt: 2 }}
+        >
+          Return to activities
+        </Button>
+      </Box>
+    )
 
   return (
     <Grid container spacing={3}>
