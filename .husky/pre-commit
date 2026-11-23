@@ -19,4 +19,9 @@
 ## or put your custom commands -------------------
 #echo 'Husky.Net is awesome!'
 
+if [ -d "$HOME/.dotnet" ]; then
+  export PATH="$HOME/.dotnet:$PATH"
+  export DOTNET_ROOT="$HOME/.dotnet"
+fi
+
 dotnet husky run --group pre-commit
