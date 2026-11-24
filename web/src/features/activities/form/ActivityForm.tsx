@@ -15,10 +15,13 @@ export default function ActivityForm() {
     setErrorMessage(null)
 
     const formData = new FormData(event.currentTarget)
-    const data: { [key: string]: FormDataEntryValue } = {}
+    const data: Record<string, unknown> = {}
     formData.forEach((value, key) => {
       data[key] = value
     })
+    data.latitude = activity?.latitude ?? '0'
+    data.longitude = activity?.longitude ?? '0'
+    data.isCancelled = activity?.isCancelled ?? false
 
     if (activity) {
       if (!activity.id) {
@@ -91,8 +94,14 @@ export default function ActivityForm() {
         onSubmit={handleSubmit}
         sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}
       >
-        <TextField name="title" label="Title" defaultValue={activity?.title} />
         <TextField
+          required
+          name="title"
+          label="Title"
+          defaultValue={activity?.title}
+        />
+        <TextField
+          required
           name="description"
           label="Description"
           defaultValue={activity?.description}
@@ -100,11 +109,14 @@ export default function ActivityForm() {
           rows={3}
         />
         <TextField
+          required
           name="category"
           label="Category"
-          defaultValue={activity?.category}
+          defaultValue={activity?.category ?? 'culture'}
+          helperText="Categories: culture, drinks, film, food, music, travel"
         />
         <TextField
+          required
           name="date"
           label="Date"
           type="date"
@@ -114,8 +126,18 @@ export default function ActivityForm() {
               : new Date().toISOString().split('T')[0]
           }
         />
-        <TextField name="city" label="City" defaultValue={activity?.city} />
-        <TextField name="venue" label="Venue" defaultValue={activity?.venue} />
+        <TextField
+          required
+          name="city"
+          label="City"
+          defaultValue={activity?.city}
+        />
+        <TextField
+          required
+          name="venue"
+          label="Venue"
+          defaultValue={activity?.venue}
+        />
         <Box sx={{ display: 'flex', justifyContent: 'end', gap: 3 }}>
           <Button type="button" color="inherit" onClick={() => navigate(-1)}>
             Cancel

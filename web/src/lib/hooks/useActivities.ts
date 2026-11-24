@@ -31,11 +31,18 @@ export const useActivities = (id?: string) => {
   const updateActivity = useMutation({
     mutationFn: async (activity: Activity) => {
       await agent.put('/events', activity)
+      return activity
     },
-    onSuccess: async () => {
+    onSuccess: async (_data, variables) => {
       await queryClient.invalidateQueries({
         queryKey: ['activities'],
       })
+      if (variables?.id) {
+        queryClient.setQueryData(['activities', variables.id], variables)
+        await queryClient.invalidateQueries({
+          queryKey: ['activities', variables.id],
+        })
+      }
     },
   })
 
@@ -55,9 +62,16 @@ export const useActivities = (id?: string) => {
     mutationFn: async (id: string) => {
       await agent.delete(`/events/${id}`)
     },
-    onSuccess: async () => {
+    onSuccess: async (_data, id) => {
+      if (id) {
+        queryClient.removeQueries({
+          queryKey: ['activities', id],
+          exact: true,
+        })
+      }
       await queryClient.invalidateQueries({
         queryKey: ['activities'],
+        exact: true,
       })
     },
   })

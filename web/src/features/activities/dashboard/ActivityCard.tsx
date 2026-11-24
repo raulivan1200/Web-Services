@@ -21,7 +21,7 @@ export default function ActivityCard({ activity }: Props) {
   const isHost = false
   const isGoing = false
   const label = isHost ? 'You are hosting' : 'You are going'
-  const isCancelled = false
+  const isCancelled = activity.isCancelled
   const color = isHost ? 'secondary' : isGoing ? 'warning' : 'default'
 
   return (

@@ -1,16 +1,41 @@
 import { Card, Badge, CardMedia, Box, Typography, Button } from '@mui/material'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { formatDate } from '../../../lib/utils/util'
+import { useActivities } from '../../../lib/hooks/useActivities'
 
 type Props = {
   activity: Activity
 }
 
 export default function ActivityDetailsHeader({ activity }: Props) {
-  const isCancelled = false
+  const navigate = useNavigate()
+  const { updateActivity, deleteActivity } = useActivities(activity.id)
+  const isCancelled = activity.isCancelled
   const isHost = true
   const isGoing = true
-  const loading = false
+  const loading = updateActivity.isPending || deleteActivity.isPending
+
+  const handleToggleCancel = async () => {
+    try {
+      await updateActivity.mutateAsync({
+        ...activity,
+        isCancelled: !activity.isCancelled,
+      })
+    } catch (error) {
+      console.error('Failed to toggle cancellation:', error)
+    }
+  }
+
+  const handleDelete = async () => {
+    if (window.confirm('Are you sure you want to delete this activity?')) {
+      try {
+        await deleteActivity.mutateAsync(activity.id)
+        navigate('/activities')
+      } catch (error) {
+        console.error('Failed to delete activity:', error)
+      }
+    }
+  }
 
   return (
     <Card
@@ -76,7 +101,8 @@ export default function ActivityDetailsHeader({ activity }: Props) {
               <Button
                 variant="contained"
                 color={isCancelled ? 'success' : 'error'}
-                onClick={() => {}}
+                onClick={handleToggleCancel}
+                loading={updateActivity.isPending}
               >
                 {isCancelled ? 'Re-activate Activity' : 'Cancel Activity'}
               </Button>
@@ -88,6 +114,23 @@ export default function ActivityDetailsHeader({ activity }: Props) {
                 disabled={isCancelled}
               >
                 Manage Event
+              </Button>
+              <Button
+                variant="outlined"
+                color="inherit"
+                onClick={handleDelete}
+                loading={deleteActivity.isPending}
+                sx={{
+                  bgcolor: 'rgba(255, 255, 255, 0.2)',
+                  borderColor: 'rgba(255, 255, 255, 0.6)',
+                  color: 'white',
+                  '&:hover': {
+                    bgcolor: 'rgba(211, 47, 47, 0.85)',
+                    borderColor: 'red',
+                  },
+                }}
+              >
+                Delete
               </Button>
             </>
           ) : (
