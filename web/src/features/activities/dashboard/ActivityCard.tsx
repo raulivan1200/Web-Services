@@ -1,6 +1,7 @@
 import { AccessTime, Place } from '@mui/icons-material'
 import {
   Avatar,
+  AvatarGroup,
   Box,
   Button,
   Card,
@@ -25,7 +26,7 @@ export default function ActivityCard({ activity }: Props) {
   const color = isHost ? 'secondary' : isGoing ? 'warning' : 'default'
 
   return (
-    <Card elevation={3} sx={{ borderRadius: 3 }}>
+    <Card elevation={3} sx={{ borderRadius: 3, overflow: 'hidden' }}>
       <Box
         sx={{
           display: 'flex',
@@ -34,14 +35,23 @@ export default function ActivityCard({ activity }: Props) {
         }}
       >
         <CardHeader
-          avatar={<Avatar sx={{ height: 80, width: 80 }} />}
+          avatar={
+            <Avatar
+              src={`/images/categoryImages/${activity.category}.jpg`}
+              variant="rounded"
+              sx={{ height: 80, width: 80, borderRadius: 2 }}
+            />
+          }
           title={activity.title}
           slotProps={{
             title: { sx: { fontWeight: 'bold', fontSize: 20 } },
           }}
           subheader={
             <>
-              Hosted by <Link to={`/profiles/spongebob`}>SpongeBob</Link>
+              Hosted by{' '}
+              <Link to={`/profiles/raul`} style={{ fontWeight: 'bold' }}>
+                Raúl
+              </Link>
             </>
           }
         />
@@ -72,13 +82,33 @@ export default function ActivityCard({ activity }: Props) {
         <Box
           sx={{
             display: 'flex',
+            alignItems: 'center',
             gap: 2,
-            backgroundColor: 'grey.200',
-            py: 3,
-            pl: 3,
+            backgroundColor: 'grey.100',
+            py: 1.5,
+            px: 2,
           }}
         >
-          AQUÍ VAN A IR LOS ASISTENTES
+          <AvatarGroup
+            max={4}
+            sx={{
+              '& .MuiAvatar-root': { width: 32, height: 32, fontSize: 13 },
+            }}
+          >
+            <Avatar alt="Raúl" src="/images/user.png" />
+            <Avatar alt="Sofía" sx={{ bgcolor: '#7b1fa2' }}>
+              S
+            </Avatar>
+            <Avatar alt="Carlos" sx={{ bgcolor: '#1976d2' }}>
+              C
+            </Avatar>
+            <Avatar alt="Ana" sx={{ bgcolor: '#388e3c' }}>
+              A
+            </Avatar>
+          </AvatarGroup>
+          <Typography variant="body2" color="textSecondary">
+            4 attendees going
+          </Typography>
         </Box>
       </CardContent>
 

@@ -7,12 +7,10 @@ import {
   ListItemAvatar,
   Avatar,
   ListItemText,
-  Grid,
 } from '@mui/material'
+import { Link } from 'react-router'
 
 export default function ActivityDetailsSidebar() {
-  const following = true
-  const isHost = true
   return (
     <>
       <Paper
@@ -24,46 +22,83 @@ export default function ActivityDetailsSidebar() {
           p: 2,
         }}
       >
-        <Typography variant="h6">2 people going</Typography>
+        <Typography variant="h6">3 people going</Typography>
       </Paper>
       <Paper sx={{ padding: 2 }}>
-        <Grid container sx={{ alignItems: 'center' }}>
-          <Grid size={8}>
-            <List sx={{ display: 'flex', flexDirection: 'column' }}>
-              <ListItem>
-                <ListItemAvatar>
-                  <Avatar alt={'attendee name'} src={'/images/user.png'} />
-                </ListItemAvatar>
-                <ListItemText>
-                  <Typography variant="h6">Bob</Typography>
-                </ListItemText>
-              </ListItem>
-            </List>
-          </Grid>
-          <Grid
-            size={4}
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-end',
-              gap: 1,
-            }}
-          >
-            {isHost && (
+        <List sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <ListItem
+            secondaryAction={
               <Chip
                 label="Host"
                 color="warning"
                 variant="filled"
+                size="small"
                 sx={{ borderRadius: 2 }}
               />
-            )}
-            {following && (
+            }
+          >
+            <ListItemAvatar>
+              <Avatar alt="Raúl" src="/images/user.png" />
+            </ListItemAvatar>
+            <ListItemText
+              primary={
+                <Typography
+                  component={Link}
+                  to="/profiles/raul"
+                  variant="subtitle1"
+                  sx={{ fontWeight: 'bold', textDecoration: 'none' }}
+                >
+                  Raúl
+                </Typography>
+              }
+              secondary="Following"
+            />
+          </ListItem>
+          <ListItem
+            secondaryAction={
               <Typography variant="body2" sx={{ color: 'orange' }}>
                 Following
               </Typography>
-            )}
-          </Grid>
-        </Grid>
+            }
+          >
+            <ListItemAvatar>
+              <Avatar alt="Sofía" sx={{ bgcolor: '#7b1fa2' }}>
+                S
+              </Avatar>
+            </ListItemAvatar>
+            <ListItemText
+              primary={
+                <Typography
+                  component={Link}
+                  to="/profiles/sofia"
+                  variant="subtitle1"
+                  sx={{ fontWeight: 'bold', textDecoration: 'none' }}
+                >
+                  Sofía
+                </Typography>
+              }
+            />
+          </ListItem>
+          <ListItem>
+            <ListItemAvatar>
+              <Avatar alt="Carlos" sx={{ bgcolor: '#1976d2' }}>
+                C
+              </Avatar>
+            </ListItemAvatar>
+            <ListItemText
+              primary={
+                <Typography
+                  component={Link}
+                  to="/profiles/carlos"
+                  variant="subtitle1"
+                  sx={{ fontWeight: 'bold', textDecoration: 'none' }}
+                >
+                  Carlos
+                </Typography>
+              }
+            />
+          </ListItem>
+        </List>
       </Paper>
     </>
   )

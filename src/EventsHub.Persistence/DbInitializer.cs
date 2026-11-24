@@ -6,44 +6,47 @@ public static class DbInitializer
 {
     public static async Task SeedDataAsync(AppDbContext context)
     {
-        if (context.Events.Any()) return;
+        if (context.Events.Any())
+        {
+            return;
+        }
 
         var events = new List<Event>
         {
             new() {
-                Title = "Past Event 1",
-                Date = DateTime.Now.AddMonths(-1),
-                Description = "Event 1 months ago",
-                Category = "culture",
-                City = "Tinúm, Yucatán",
-                Venue = "Chichén Itzá",
-                Latitude = "20.6843",
-                Longitude = "-88.5678"
-            },
-            new() {
-                Title = "Past Event 2",
-                Date = DateTime.Now.AddMonths(-3),
-                Description = "Event 3 months ago",
+                Title = "Feria Nacional de San Marcos 2027",
+                Date = DateTime.Now.AddMonths(5),
+                Description = "El evento cultural y musical más importante de México en el Foro de las Estrellas con conciertos internacionales, palenque y vida nocturna.",
                 Category = "music",
-                City = "San Juan Teotihuacán, Estado de México",
-                Venue = "Pirámide del Sol, Teotihuacán",
-                Latitude = "19.6925",
-                Longitude = "-98.8438"
+                City = "Aguascalientes",
+                Venue = "Foro de las Estrellas, Isla San Marcos",
+                Latitude = "21.8762",
+                Longitude = "-102.3025"
             },
             new() {
-                Title = "Past Event 3",
-                Date = DateTime.Now.AddMonths(-5),
-                Description = "Event 5 months ago",
+                Title = "Festival de Calaveras: Desfile de Catrinas",
+                Date = DateTime.Now.AddMonths(-1),
+                Description = "Homenaje monumental a José Guadalupe Posada con desfile de comparsas, altares tradicionales, pan de muerto y espectáculos pirotécnicos.",
+                Category = "culture",
+                City = "Aguascalientes",
+                Venue = "Isla San Marcos y Centro Histórico",
+                Latitude = "21.8798",
+                Longitude = "-102.2960"
+            },
+            new() {
+                Title = "Cata y Maridaje en Viñedos Santa Elena",
+                Date = DateTime.Now.AddMonths(1),
+                Description = "Recorrido sensorial entre barricas de roble, degustación guiada de vinos hidrocálidos premiados, maridaje con quesos artesanales y atardecer.",
                 Category = "drinks",
-                City = "Ciudad de México",
-                Venue = "Zócalo (Plaza de la Constitución)",
-                Latitude = "19.4326",
-                Longitude = "-99.1332"
+                City = "Aguascalientes",
+                Venue = "Viñedos Santa Elena, Pabellón de Arteaga",
+                Latitude = "22.1450",
+                Longitude = "-102.2740"
             },
             new() {
-                Title = "Past Event 4",
-                Date = DateTime.Now.AddMonths(-7),
-                Description = "Event 7 months ago",
+                Title = "Gala Sinfónica de Otoño en Bellas Artes",
+                Date = DateTime.Now.AddMonths(-3),
+                Description = "Magno concierto de gala de la Orquesta Sinfónica Nacional interpretando obras maestras del repertorio sinfónico mexicano e internacional.",
                 Category = "culture",
                 City = "Ciudad de México",
                 Venue = "Palacio de Bellas Artes",
@@ -51,64 +54,64 @@ public static class DbInitializer
                 Longitude = "-99.1412"
             },
             new() {
-                Title = "Past Event 5",
-                Date = DateTime.Now.AddMonths(-9),
-                Description = "Event 9 months ago",
-                Category = "music",
-                City = "Cancún, Quintana Roo",
-                Venue = "Playa Delfines",
-                Latitude = "21.0997",
-                Longitude = "-86.7561"
-            },
-            new() {
-                Title = "Future Event 1",
-                Date = DateTime.Now.AddMonths(1),
-                Description = "Event 1 months in future",
-                Category = "drinks",
-                City = "Guanajuato, Guanajuato",
-                Venue = "Callejón del Beso",
-                Latitude = "21.0190",
-                Longitude = "-101.2574"
-            },
-            new() {
-                Title = "Future Event 2",
+                Title = "Sunset Electronic Sessions Tulum",
                 Date = DateTime.Now.AddMonths(2),
-                Description = "Event 2 months in future",
-                Category = "culture",
-                City = "Ciudad de México",
-                Venue = "Xochimilco (Trajineras)",
-                Latitude = "19.2828",
-                Longitude = "-99.1036"
-            },
-            new() {
-                Title = "Future Event 3",
-                Date = DateTime.Now.AddMonths(4),
-                Description = "Event 4 months in future",
+                Description = "Festival boutique de música electrónica y deep house frente al mar Caribe con DJs internacionales, arte inmersivo y mixología tropical.",
                 Category = "music",
-                City = "Ciudad de México",
-                Venue = "Basílica de Guadalupe",
-                Latitude = "19.4847",
-                Longitude = "-99.1176"
-            },
-            new() {
-                Title = "Future Event 4",
-                Date = DateTime.Now.AddMonths(6),
-                Description = "Event 6 months in future",
-                Category = "drinks",
                 City = "Tulum, Quintana Roo",
-                Venue = "Zona Arqueológica de Tulum",
+                Venue = "Playa Paraíso Beach Club",
                 Latitude = "20.2114",
                 Longitude = "-87.4287"
             },
             new() {
-                Title = "Future Event 5",
-                Date = DateTime.Now.AddMonths(8),
-                Description = "Event 8 months in future",
+                Title = "Festival Cervantino: Noche Callejera y Teatro",
+                Date = DateTime.Now.AddMonths(-2),
+                Description = "El festival de artes escénicas más emblemático de América Latina con callejoneadas coloniales, teatro callejero y recitales de cámara.",
                 Category = "culture",
+                City = "Guanajuato, Guanajuato",
+                Venue = "Teatro Juárez y Callejón del Beso",
+                Latitude = "21.0190",
+                Longitude = "-101.2574"
+            },
+            new() {
+                Title = "Festival del Mezcal y Cocina de Humo",
+                Date = DateTime.Now.AddMonths(3),
+                Description = "Experiencia culinaria con maestros mezcaleros oaxaqueños, asados campestres, tlayudas tradicionales y sones istmeños en vivo.",
+                Category = "food",
+                City = "Oaxaca de Juárez",
+                Venue = "Plaza de la Danza",
+                Latitude = "17.0608",
+                Longitude = "-96.7256"
+            },
+            new() {
+                Title = "Muestra Internacional de Cine al Aire Libre",
+                Date = DateTime.Now.AddMonths(4),
+                Description = "Proyección bajo las estrellas de películas de autor y documentales premiados, con panel de directores invitados y coctelería temática.",
+                Category = "film",
+                City = "Ciudad de México",
+                Venue = "Foro al Aire Libre, Cineteca Nacional",
+                Latitude = "19.3601",
+                Longitude = "-99.1645"
+            },
+            new() {
+                Title = "Amanecer en Globo sobre Teotihuacán",
+                Date = DateTime.Now.AddMonths(-4),
+                Description = "Vuelo panorámico en globo aerostático sobre la Pirámide del Sol y de la Luna, brindis con vino espumoso y recorrido arqueológico guiado.",
+                Category = "travel",
+                City = "San Juan Teotihuacán, Estado de México",
+                Venue = "Globopuerto y Calzada de los Muertos",
+                Latitude = "19.6925",
+                Longitude = "-98.8438"
+            },
+            new() {
+                Title = "Ruta Gastronómica del Taco y la Birria",
+                Date = DateTime.Now.AddMonths(6),
+                Description = "Recorrido culinario degustando las recetas legendarias de birria tapatía tatemada y tacos de asador, maridados con cerveza artesanal local.",
+                Category = "food",
                 City = "Guadalajara, Jalisco",
-                Venue = "Palacio de Gobierno de Jalisco",
-                Latitude = "20.6767",
-                Longitude = "-103.3475"
+                Venue = "Barrio de las Nueve Esquinas",
+                Latitude = "20.6720",
+                Longitude = "-103.3520"
             }
         };
 

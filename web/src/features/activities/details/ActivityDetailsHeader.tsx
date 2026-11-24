@@ -86,10 +86,10 @@ export default function ActivityDetailsHeader({ activity }: Props) {
           <Typography variant="subtitle2">
             Hosted by{' '}
             <Link
-              to={`/profiles/username`}
+              to={`/profiles/raul`}
               style={{ color: 'white', fontWeight: 'bold' }}
             >
-              Bob
+              Raúl
             </Link>
           </Typography>
         </Box>
