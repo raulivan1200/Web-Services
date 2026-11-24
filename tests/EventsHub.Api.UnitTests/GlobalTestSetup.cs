@@ -1,23 +1,31 @@
 using EventsHub.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Testcontainers.PostgreSql;
 
 namespace EventsHub.Api.UnitTests;
 
 [SetUpFixture]
 public class GlobalTestSetup
 {
+    private static PostgreSqlContainer _postgres = null!;
+
     public static AppDbContext AppDbContext { get; private set; } = null!;
 
     [OneTimeSetUp]
     public async Task Setup()
     {
-        DbContextOptions<AppDbContext> options = 
+        // Levanta PostgreSQL en un contenedor efímero (puerto aleatorio, credenciales generadas)
+        _postgres = new PostgreSqlBuilder("postgres:17-alpine").Build();
+        await _postgres.StartAsync();
+
+        DbContextOptions<AppDbContext> options =
             new DbContextOptionsBuilder<AppDbContext>()
-                .UseSqlite("Data source=eventshub.db")
+                .UseNpgsql(_postgres.GetConnectionString())
                 .Options;
         AppDbContext = new AppDbContext(options);
-        await AppDbContext.Database.EnsureDeletedAsync();
-        await AppDbContext.Database.EnsureCreatedAsync();
+
+        // Aplica las migraciones REALES y siembra, igual que antes
+        await AppDbContext.Database.MigrateAsync();
         await DbInitializer.SeedDataAsync(AppDbContext);
     }
 
@@ -25,5 +33,6 @@ public class GlobalTestSetup
     public async Task TearDown()
     {
         await AppDbContext.DisposeAsync();
+        await _postgres.DisposeAsync();
     }
 }

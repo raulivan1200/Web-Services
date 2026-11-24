@@ -1,40 +1,44 @@
 using EventsHub.Domain;
 using EventsHub.Persistence;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace EventsHub.Application.UnitTests.Events;
 
 /// <summary>
-/// Gives every test its own empty in-memory SQLite database, so handler tests never share state
-/// and never depend on the seed data used by the API unit tests.
+/// Gives every test its own empty PostgreSQL database inside the container shared by the whole project
+/// (see <see cref="PostgresFixture"/>), so handler tests never share state and never depend on the
+/// seed data used by the API unit tests.
 /// </summary>
 public abstract class HandlerTestBase
 {
-    private SqliteConnection _connection = null!;
-
     protected AppDbContext Context { get; private set; } = null!;
 
     [SetUp]
     public async Task BaseSetUp()
     {
-        // An in-memory SQLite database lives only as long as its connection, so keep it open for the test.
-        _connection = new SqliteConnection("Data Source=:memory:");
-        _connection.Open();
+        // Same server as the shared container, but a brand-new database named after a GUID.
+        var connectionString = new NpgsqlConnectionStringBuilder(PostgresFixture.ConnectionString)
+        {
+            Database = $"test_{Guid.NewGuid():N}"
+        }.ConnectionString;
 
         var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlite(_connection)
+            .UseNpgsql(connectionString)
             .Options;
 
         Context = new AppDbContext(options);
-        await Context.Database.EnsureCreatedAsync();
+
+        // MigrateAsync creates the database if it does not exist and applies the REAL migrations.
+        await Context.Database.MigrateAsync();
     }
 
     [TearDown]
     public async Task BaseTearDown()
     {
+        // Drop this test's database so nothing accumulates in the container, then release the context.
+        await Context.Database.EnsureDeletedAsync();
         await Context.DisposeAsync();
-        await _connection.DisposeAsync();
     }
 
     protected static Event NewEvent(string? id = null, string title = "Test event") => new()
