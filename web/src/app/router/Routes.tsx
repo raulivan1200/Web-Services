@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 import App from '../layout/App'
 import ActivityDashboard from '../../features/activities/dashboard/ActivityDashboard'
 import HomePage from '../../features/home/HomePage'
@@ -11,7 +11,8 @@ export const router = createBrowserRouter([
     path: '/',
     element: <App />,
     children: [
-      { path: '', element: <HomePage /> },
+      { path: '', element: <Navigate to="/activities" replace /> },
+      { path: 'home', element: <HomePage /> },
       { path: 'activities', element: <ActivityDashboard /> },
       { path: 'activities/:id', element: <ActivityDetailPage /> },
       { path: 'createActivity', element: <ActivityForm key="create" /> },

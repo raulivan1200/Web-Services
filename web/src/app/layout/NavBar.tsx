@@ -32,7 +32,7 @@ export default function NavBar() {
             <MenuList>
               <MenuItem
                 component={NavLink}
-                to="/"
+                to="/activities"
                 sx={{ display: 'flex', gap: 2 }}
               >
                 <Group fontSize="large" />

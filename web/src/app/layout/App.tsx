@@ -9,7 +9,7 @@ function App() {
   return (
     <Box sx={{ bgcolor: '#eeeeee', minHeight: '100vh' }}>
       <CssBaseline />
-      {location.pathname === '/' ? (
+      {location.pathname === '/home' ? (
         <HomePage />
       ) : (
         <>
