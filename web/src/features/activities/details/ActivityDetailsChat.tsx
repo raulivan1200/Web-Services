@@ -23,11 +23,30 @@ type Props = {
   activityId?: string
 }
 
+const normalizeComment = (comment: CommentItem): CommentItem => {
+  if (comment.username === 'bob' || comment.displayName === 'Bob') {
+    return { ...comment, avatar: '/images/avatars/bob.png' }
+  }
+  if (comment.username === 'raul' || comment.displayName === 'Raúl') {
+    return { ...comment, avatar: '/images/avatars/raul.png' }
+  }
+  if (comment.username === 'sofia' || comment.displayName === 'Sofía') {
+    return { ...comment, avatar: '/images/avatars/sofia.png' }
+  }
+  if (comment.username === 'carlos' || comment.displayName === 'Carlos') {
+    return { ...comment, avatar: '/images/avatars/carlos.png' }
+  }
+  return comment
+}
+
 const getInitialComments = (activityId?: string): CommentItem[] => {
   if (activityId) {
     try {
       const saved = localStorage.getItem(`event_chat_${activityId}`)
-      if (saved) return JSON.parse(saved)
+      if (saved) {
+        const parsed: CommentItem[] = JSON.parse(saved)
+        return parsed.map(normalizeComment)
+      }
     } catch (e) {
       console.error(e)
     }
@@ -37,9 +56,17 @@ const getInitialComments = (activityId?: string): CommentItem[] => {
       id: 'initial-1',
       displayName: 'Bob',
       username: 'bob',
-      avatar: '/images/user.png',
+      avatar: '/images/avatars/bob.png',
       createdAt: '2 hours ago',
-      body: 'Welcome to this event! Feel free to leave comments or coordinate with other attendees.',
+      body: '¡Hola a todos! Cualquier duda sobre el acceso o los boletos la pueden dejar aquí.',
+    },
+    {
+      id: 'initial-2',
+      displayName: 'Sofía',
+      username: 'sofia',
+      avatar: '/images/avatars/sofia.png',
+      createdAt: '1 hour ago',
+      body: '¡Excelente evento! Ya tengo mis accesos listos, nos vemos ahí.',
     },
   ]
 }
@@ -59,7 +86,7 @@ export default function ActivityDetailsChat({ activityId }: Props) {
       id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
       displayName: 'Raúl',
       username: 'raul',
-      avatar: '/images/user.png',
+      avatar: '/images/avatars/raul.png',
       createdAt: 'Just now',
       body: trimmed,
     }

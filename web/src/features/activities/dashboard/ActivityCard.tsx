@@ -95,16 +95,10 @@ export default function ActivityCard({ activity }: Props) {
               '& .MuiAvatar-root': { width: 32, height: 32, fontSize: 13 },
             }}
           >
-            <Avatar alt="Raúl" src="/images/user.png" />
-            <Avatar alt="Sofía" sx={{ bgcolor: '#7b1fa2' }}>
-              S
-            </Avatar>
-            <Avatar alt="Carlos" sx={{ bgcolor: '#1976d2' }}>
-              C
-            </Avatar>
-            <Avatar alt="Ana" sx={{ bgcolor: '#388e3c' }}>
-              A
-            </Avatar>
+            <Avatar alt="Raúl" src="/images/avatars/raul.png" />
+            <Avatar alt="Sofía" src="/images/avatars/sofia.png" />
+            <Avatar alt="Bob" src="/images/avatars/bob.png" />
+            <Avatar alt="Carlos" src="/images/avatars/carlos.png" />
           </AvatarGroup>
           <Typography variant="body2" color="textSecondary">
             4 attendees going

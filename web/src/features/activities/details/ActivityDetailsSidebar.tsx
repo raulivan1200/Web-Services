@@ -38,7 +38,7 @@ export default function ActivityDetailsSidebar() {
             }
           >
             <ListItemAvatar>
-              <Avatar alt="Raúl" src="/images/user.png" />
+              <Avatar alt="Raúl" src="/images/avatars/raul.png" />
             </ListItemAvatar>
             <ListItemText
               primary={
@@ -62,9 +62,7 @@ export default function ActivityDetailsSidebar() {
             }
           >
             <ListItemAvatar>
-              <Avatar alt="Sofía" sx={{ bgcolor: '#7b1fa2' }}>
-                S
-              </Avatar>
+              <Avatar alt="Sofía" src="/images/avatars/sofia.png" />
             </ListItemAvatar>
             <ListItemText
               primary={
@@ -81,9 +79,7 @@ export default function ActivityDetailsSidebar() {
           </ListItem>
           <ListItem>
             <ListItemAvatar>
-              <Avatar alt="Carlos" sx={{ bgcolor: '#1976d2' }}>
-                C
-              </Avatar>
+              <Avatar alt="Carlos" src="/images/avatars/carlos.png" />
             </ListItemAvatar>
             <ListItemText
               primary={
