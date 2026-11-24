@@ -16,7 +16,8 @@ public class GlobalTestSetup
                 .UseSqlite("Data source=eventshub.db")
                 .Options;
         AppDbContext = new AppDbContext(options);
-        await AppDbContext.Database.MigrateAsync();
+        await AppDbContext.Database.EnsureDeletedAsync();
+        await AppDbContext.Database.EnsureCreatedAsync();
         await DbInitializer.SeedDataAsync(AppDbContext);
     }
 

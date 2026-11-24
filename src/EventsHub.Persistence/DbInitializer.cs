@@ -15,7 +15,7 @@ public static class DbInitializer
         {
             new() {
                 Title = "Feria Nacional de San Marcos 2027",
-                Date = DateTime.Now.AddMonths(5),
+                Date = DateTime.UtcNow.AddMonths(5),
                 Description = "El evento cultural y musical más importante de México en el Foro de las Estrellas con conciertos internacionales, palenque y vida nocturna.",
                 Category = "music",
                 City = "Aguascalientes",
@@ -25,7 +25,7 @@ public static class DbInitializer
             },
             new() {
                 Title = "Festival de Calaveras: Desfile de Catrinas",
-                Date = DateTime.Now.AddMonths(-1),
+                Date = DateTime.UtcNow.AddMonths(-1),
                 Description = "Homenaje monumental a José Guadalupe Posada con desfile de comparsas, altares tradicionales, pan de muerto y espectáculos pirotécnicos.",
                 Category = "culture",
                 City = "Aguascalientes",
@@ -35,7 +35,7 @@ public static class DbInitializer
             },
             new() {
                 Title = "Cata y Maridaje en Viñedos Santa Elena",
-                Date = DateTime.Now.AddMonths(1),
+                Date = DateTime.UtcNow.AddMonths(1),
                 Description = "Recorrido sensorial entre barricas de roble, degustación guiada de vinos hidrocálidos premiados, maridaje con quesos artesanales y atardecer.",
                 Category = "drinks",
                 City = "Aguascalientes",
@@ -45,7 +45,7 @@ public static class DbInitializer
             },
             new() {
                 Title = "Gala Sinfónica de Otoño en Bellas Artes",
-                Date = DateTime.Now.AddMonths(-3),
+                Date = DateTime.UtcNow.AddMonths(-3),
                 Description = "Magno concierto de gala de la Orquesta Sinfónica Nacional interpretando obras maestras del repertorio sinfónico mexicano e internacional.",
                 Category = "culture",
                 City = "Ciudad de México",
@@ -55,7 +55,7 @@ public static class DbInitializer
             },
             new() {
                 Title = "Sunset Electronic Sessions Tulum",
-                Date = DateTime.Now.AddMonths(2),
+                Date = DateTime.UtcNow.AddMonths(2),
                 Description = "Festival boutique de música electrónica y deep house frente al mar Caribe con DJs internacionales, arte inmersivo y mixología tropical.",
                 Category = "music",
                 City = "Tulum, Quintana Roo",
@@ -65,7 +65,7 @@ public static class DbInitializer
             },
             new() {
                 Title = "Festival Cervantino: Noche Callejera y Teatro",
-                Date = DateTime.Now.AddMonths(-2),
+                Date = DateTime.UtcNow.AddMonths(-2),
                 Description = "El festival de artes escénicas más emblemático de América Latina con callejoneadas coloniales, teatro callejero y recitales de cámara.",
                 Category = "culture",
                 City = "Guanajuato, Guanajuato",
@@ -75,7 +75,7 @@ public static class DbInitializer
             },
             new() {
                 Title = "Festival del Mezcal y Cocina de Humo",
-                Date = DateTime.Now.AddMonths(3),
+                Date = DateTime.UtcNow.AddMonths(3),
                 Description = "Experiencia culinaria con maestros mezcaleros oaxaqueños, asados campestres, tlayudas tradicionales y sones istmeños en vivo.",
                 Category = "food",
                 City = "Oaxaca de Juárez",
@@ -85,7 +85,7 @@ public static class DbInitializer
             },
             new() {
                 Title = "Muestra Internacional de Cine al Aire Libre",
-                Date = DateTime.Now.AddMonths(4),
+                Date = DateTime.UtcNow.AddMonths(4),
                 Description = "Proyección bajo las estrellas de películas de autor y documentales premiados, con panel de directores invitados y coctelería temática.",
                 Category = "film",
                 City = "Ciudad de México",
@@ -95,7 +95,7 @@ public static class DbInitializer
             },
             new() {
                 Title = "Amanecer en Globo sobre Teotihuacán",
-                Date = DateTime.Now.AddMonths(-4),
+                Date = DateTime.UtcNow.AddMonths(-4),
                 Description = "Vuelo panorámico en globo aerostático sobre la Pirámide del Sol y de la Luna, brindis con vino espumoso y recorrido arqueológico guiado.",
                 Category = "travel",
                 City = "San Juan Teotihuacán, Estado de México",
@@ -105,7 +105,7 @@ public static class DbInitializer
             },
             new() {
                 Title = "Ruta Gastronómica del Taco y la Birria",
-                Date = DateTime.Now.AddMonths(6),
+                Date = DateTime.UtcNow.AddMonths(6),
                 Description = "Recorrido culinario degustando las recetas legendarias de birria tapatía tatemada y tacos de asador, maridados con cerveza artesanal local.",
                 Category = "food",
                 City = "Guadalajara, Jalisco",
