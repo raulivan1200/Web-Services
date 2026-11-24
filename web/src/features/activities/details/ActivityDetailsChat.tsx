@@ -5,10 +5,84 @@ import {
   CardContent,
   TextField,
   Avatar,
+  Button,
 } from '@mui/material'
 import { Link } from 'react-router'
+import { useState } from 'react'
 
-export default function ActivityDetailsChat() {
+type CommentItem = {
+  id: string
+  displayName: string
+  username: string
+  avatar: string
+  createdAt: string
+  body: string
+}
+
+type Props = {
+  activityId?: string
+}
+
+const getInitialComments = (activityId?: string): CommentItem[] => {
+  if (activityId) {
+    try {
+      const saved = localStorage.getItem(`event_chat_${activityId}`)
+      if (saved) return JSON.parse(saved)
+    } catch (e) {
+      console.error(e)
+    }
+  }
+  return [
+    {
+      id: 'initial-1',
+      displayName: 'Bob',
+      username: 'bob',
+      avatar: '/images/user.png',
+      createdAt: '2 hours ago',
+      body: 'Welcome to this event! Feel free to leave comments or coordinate with other attendees.',
+    },
+  ]
+}
+
+export default function ActivityDetailsChat({ activityId }: Props) {
+  const storageKey = activityId ? `event_chat_${activityId}` : null
+  const [commentText, setCommentText] = useState('')
+  const [comments, setComments] = useState<CommentItem[]>(() =>
+    getInitialComments(activityId),
+  )
+
+  const handleAddComment = () => {
+    const trimmed = commentText.trim()
+    if (!trimmed) return
+
+    const newComment: CommentItem = {
+      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+      displayName: 'Raúl',
+      username: 'raul',
+      avatar: '/images/user.png',
+      createdAt: 'Just now',
+      body: trimmed,
+    }
+
+    const updated = [newComment, ...comments]
+    setComments(updated)
+    setCommentText('')
+    if (storageKey) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(updated))
+      } catch (e) {
+        console.error(e)
+      }
+    }
+  }
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault()
+      handleAddComment()
+    }
+  }
+
   return (
     <>
       <Box
@@ -23,45 +97,58 @@ export default function ActivityDetailsChat() {
       </Box>
       <Card>
         <CardContent>
-          <div>
-            <form>
-              <TextField
-                variant="outlined"
-                fullWidth
-                multiline
-                rows={2}
-                placeholder="Enter your comment (Enter to submit, SHIFT + Enter for new line)"
-              />
-            </form>
-          </div>
+          <Box sx={{ mb: 3 }}>
+            <TextField
+              variant="outlined"
+              fullWidth
+              multiline
+              rows={2}
+              value={commentText}
+              onChange={(e) => setCommentText(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="Enter your comment (Enter to submit, SHIFT + Enter for new line)"
+            />
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1 }}>
+              <Button
+                variant="contained"
+                size="small"
+                onClick={handleAddComment}
+                disabled={!commentText.trim()}
+              >
+                Send Comment
+              </Button>
+            </Box>
+          </Box>
 
-          <Box>
-            <Box sx={{ display: 'flex', my: 2 }}>
-              <Avatar
-                src={'/images/user.png'}
-                alt={'user image'}
-                sx={{ mr: 2 }}
-              />
-              <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
-                  <Typography
-                    component={Link}
-                    to={`/profiles/username`}
-                    variant="subtitle1"
-                    sx={{ fontWeight: 'bold', textDecoration: 'none' }}
-                  >
-                    Bob
-                  </Typography>
-                  <Typography variant="body2" color="textSecondary">
-                    2 hours ago
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            {comments.map((comment) => (
+              <Box key={comment.id} sx={{ display: 'flex', my: 1 }}>
+                <Avatar
+                  src={comment.avatar}
+                  alt={`${comment.displayName} avatar`}
+                  sx={{ mr: 2 }}
+                />
+                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                    <Typography
+                      component={Link}
+                      to={`/profiles/${comment.username}`}
+                      variant="subtitle1"
+                      sx={{ fontWeight: 'bold', textDecoration: 'none' }}
+                    >
+                      {comment.displayName}
+                    </Typography>
+                    <Typography variant="body2" color="textSecondary">
+                      {comment.createdAt}
+                    </Typography>
+                  </Box>
+
+                  <Typography sx={{ whiteSpace: 'pre-wrap', mt: 0.5 }}>
+                    {comment.body}
                   </Typography>
                 </Box>
-
-                <Typography sx={{ whiteSpace: 'pre-wrap' }}>
-                  COMENTARIOS VAN AQUÍ
-                </Typography>
               </Box>
-            </Box>
+            ))}
           </Box>
         </CardContent>
       </Card>

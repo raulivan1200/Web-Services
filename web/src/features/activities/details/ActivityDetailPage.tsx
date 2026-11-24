@@ -34,7 +34,7 @@ export default function ActivityDetailPage() {
       <Grid size={8}>
         <ActivityDetailsHeader activity={activity} />
         <ActivityDetailsInfo activity={activity} />
-        <ActivityDetailsChat />
+        <ActivityDetailsChat key={activity.id} activityId={activity.id} />
       </Grid>
       <Grid size={4}>
         <ActivityDetailsSidebar />
