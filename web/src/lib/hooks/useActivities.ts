@@ -1,30 +1,42 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import agent from '../api/agent'
 import { useLocation } from 'react-router'
+import axios from 'axios'
+
+const shouldRetryQuery = (failureCount: number, error: Error) => {
+  if (failureCount >= 3 || !axios.isAxiosError(error)) return false
+
+  const status = error.response?.status
+  return (
+    status === undefined || status === 408 || status === 429 || status >= 500
+  )
+}
 
 export const useActivities = (id?: string) => {
   const queryClient = useQueryClient()
   const location = useLocation()
 
-  const { data: activities, isPending } = useQuery({
+  const activitiesQuery = useQuery({
     queryKey: ['activities'],
     queryFn: async () => {
       const response = await agent.get<Activity[]>('/events')
       return response.data
     },
     staleTime: 1000 * 60 * 5, // 5 minutes cache to avoid redundant network round-trips
+    retry: shouldRetryQuery,
     enabled:
       !id &&
       (location.pathname === '/activities' ||
         location.pathname === '/activities/'),
   })
 
-  const { data: activity, isLoading: isLoadingActivity } = useQuery({
+  const activityQuery = useQuery({
     queryKey: ['activities', id],
     queryFn: async () => {
       const response = await agent.get<Activity>(`/events/${id}`)
       return response.data
     },
+    retry: shouldRetryQuery,
     enabled: !!id,
   })
 
@@ -77,12 +89,16 @@ export const useActivities = (id?: string) => {
   })
 
   return {
-    activities,
-    isPending,
+    activities: activitiesQuery.data,
+    isPending: activitiesQuery.isPending,
+    isActivitiesError: activitiesQuery.isError,
+    refetchActivities: activitiesQuery.refetch,
     updateActivity,
     createActivity,
     deleteActivity,
-    activity,
-    isLoadingActivity,
+    activity: activityQuery.data,
+    isLoadingActivity: activityQuery.isLoading,
+    isActivityError: activityQuery.isError,
+    refetchActivity: activityQuery.refetch,
   }
 }

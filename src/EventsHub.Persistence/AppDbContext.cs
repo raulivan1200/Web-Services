@@ -11,12 +11,16 @@ public class AppDbContext(DbContextOptions options) : DbContext(options)
     {
         base.OnModelCreating(modelBuilder);
 
-        // Npgsql (timestamp with time zone) solo acepta DateTime con Kind=Utc.
-        // Al guardar: si no es Utc se marca como Utc. Al leer: siempre Utc.
+        // Normalize local timestamps to UTC for PostgreSQL; timestamps without an
+        // offset are treated as UTC. PostgreSQL timestamps always read back as UTC.
         modelBuilder.Entity<Event>()
             .Property(e => e.Date)
             .HasConversion(
-                v => v.Kind == DateTimeKind.Utc ? v : DateTime.SpecifyKind(v, DateTimeKind.Utc),
+                v => v.Kind == DateTimeKind.Utc
+                    ? v
+                    : v.Kind == DateTimeKind.Local
+                        ? v.ToUniversalTime()
+                        : DateTime.SpecifyKind(v, DateTimeKind.Utc),
                 v => DateTime.SpecifyKind(v, DateTimeKind.Utc));
     }
 }
