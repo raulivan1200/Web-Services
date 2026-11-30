@@ -1,12 +1,19 @@
 import { Alert, Box, Button, Paper, TextField, Typography } from '@mui/material'
 import { useActivities } from '../../../lib/hooks/useActivities'
+import { dateInputToUtc, formatDateInput } from '../../../lib/utils/util'
 import { useNavigate, useParams } from 'react-router'
 import { useState } from 'react'
 
 export default function ActivityForm() {
   const { id } = useParams()
-  const { updateActivity, createActivity, activity, isLoadingActivity } =
-    useActivities(id)
+  const {
+    updateActivity,
+    createActivity,
+    activity,
+    isLoadingActivity,
+    isActivityError,
+    refetchActivity,
+  } = useActivities(id)
   const navigate = useNavigate()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
@@ -19,6 +26,12 @@ export default function ActivityForm() {
     formData.forEach((value, key) => {
       data[key] = value
     })
+    const selectedDate = String(formData.get('date'))
+    const currentDate = activity ? new Date(activity.date) : null
+    data.date =
+      currentDate && formatDateInput(currentDate) === selectedDate
+        ? currentDate.toISOString()
+        : dateInputToUtc(selectedDate)
     data.latitude = activity?.latitude ?? '0'
     data.longitude = activity?.longitude ?? '0'
     data.isCancelled = activity?.isCancelled ?? false
@@ -59,6 +72,24 @@ export default function ActivityForm() {
   }
 
   if (isLoadingActivity) return <Typography>Loading...</Typography>
+
+  if (isActivityError && !activity)
+    return (
+      <Alert
+        severity="error"
+        action={
+          <Button
+            color="inherit"
+            size="small"
+            onClick={() => void refetchActivity()}
+          >
+            Retry
+          </Button>
+        }
+      >
+        Could not load this activity.
+      </Alert>
+    )
 
   if (id && !activity) {
     return (
@@ -122,8 +153,8 @@ export default function ActivityForm() {
           type="date"
           defaultValue={
             activity?.date
-              ? new Date(activity.date).toISOString().split('T')[0]
-              : new Date().toISOString().split('T')[0]
+              ? formatDateInput(new Date(activity.date))
+              : formatDateInput(new Date())
           }
         />
         <TextField
