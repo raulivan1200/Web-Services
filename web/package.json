@@ -52,7 +52,7 @@
     "vite-plugin-mkcert": "^2.1.0"
   },
   "overrides": {
-    "minimatch": "^11.0.6",
+    "minimatch": "^11.0.8",
     "undici": "7.30.2"
   },
   "lint-staged": {
