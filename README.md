@@ -1,47 +1,61 @@
 # EventsHub
 
-School project (ICI 2026 01): a .NET 10 backend with a React frontend, kept as
-two independent apps in one repo — there is no shared build.
+Final project for ICI Web Services 2026. EventsHub is a React app for browsing,
+creating, editing and deleting activities. The backend is an ASP.NET Core
+Web API with MediatR and EF Core.
 
-| Path                        | What it is                                                                | README                                        |
-| --------------------------- | ------------------------------------------------------------------------- | --------------------------------------------- |
-| `src/EventsHub.Api`         | ASP.NET Core Web API — the only backend piece in the runtime request path | [README](src/EventsHub.Api/README.md)         |
-| `src/EventsHub.Application` | MediatR commands/queries and handlers (the use cases)                     | [README](src/EventsHub.Application/README.md) |
-| `src/EventsHub.Domain`      | The `Event` entity                                                        | [README](src/EventsHub.Domain/README.md)      |
-| `src/EventsHub.Persistence` | EF Core `AppDbContext`, migrations, seed data (SQLite)                    | [README](src/EventsHub.Persistence/README.md) |
-| `src/EventsHub.OpenApi`     | Standalone host that generates the OpenAPI document and typed client      | [README](src/EventsHub.OpenApi/README.md)     |
-| `web/`                      | React 19 + Vite + MUI single-page app                                     | [README](web/README.md)                       |
-| `tests/`                    | NUnit unit tests and a Bruno HTTP collection                              | see the Api README                            |
-| `docs/`                     | Architecture write-ups and course-material guides                         | [Architecture](docs/Architecture.md)          |
+## Run with Docker
 
-## How the pieces connect
-
-```
-web (React)  --HTTP-->  EventsHub.Api  --MediatR-->  EventsHub.Application  -->  EventsHub.Persistence  -->  SQLite
-                         controllers                   handlers                    AppDbContext               eventshub.db
-                                                             \__ EventsHub.Domain (Event) used by every layer
-EventsHub.OpenApi --loads Api assembly--> OpenAPI JSON --NSwag--> typed client   (build-time only)
-```
-
-- A controller in `EventsHub.Api` builds a MediatR command or query and sends
-  it through `Mediator` (from `EventsHubBaseController`).
-- The matching handler in `EventsHub.Application` uses `AppDbContext`
-  directly (no repository layer) and returns `Event` objects, which are also
-  the API response shape.
-- `EventsHub.Api` references only `EventsHub.Application`; it reaches
-  `Persistence` and `Domain` through that project reference.
-
-## Quick start
+Run from the repository root with Docker Engine and Docker Compose v2.
+Stop the local Vite server first if it is using port 3000.
+Create `.env` from the example on the first run.
 
 ```powershell
-# backend (https://localhost:5001)
-dotnet run --project src/EventsHub.Api
-
-# frontend (https://localhost:3000)
-cd web
-npm install
-npm run dev
+Copy-Item .env.example .env
+docker compose up --build --wait
 ```
 
-Other commands (build, tests, EF migrations, OpenAPI regeneration) are listed
-in the READMEs above and in [`CLAUDE.md`](CLAUDE.md).
+| Service    | Address                             |
+| ---------- | ----------------------------------- |
+| Web        | http://localhost:3000               |
+| API        | http://localhost:5000/api/v1/events |
+| PostgreSQL | localhost:5432                      |
+
+Compose starts PostgreSQL, waits for it to accept TCP connections, then starts
+the API. The API applies EF Core migrations and seeds sample events. Use
+`docker compose down` to stop the stack and keep the database volume.
+
+The [local branch](https://github.com/raulivan1200/Web-Services/tree/parcial03#run-locally) runs with SQLite and the Vite dev server.
+
+## Run the tests
+
+With the .NET 10 SDK installed and Docker running for Testcontainers, run this
+from the repository root.
+
+```powershell
+dotnet test EventsHub.slnx
+```
+
+For HTTP tests, open [the collection](tests/EventsHub.IntegrationTests) in Bruno, select **docker**
+and run the whole collection in order against the running stack. It creates
+a test activity, checks that an edit preserves its UTC timestamp, deletes it
+and verifies the response is `404`.
+
+The CLI command requires Node.js 24 LTS.
+
+```powershell
+cd tests/EventsHub.IntegrationTests
+npx --yes --package @usebruno/cli@4.4.0 bru run -r --env docker
+```
+
+## Project layout
+
+| Path                                                         | Purpose                                                       |
+| ------------------------------------------------------------ | ------------------------------------------------------------- |
+| [EventsHub.Api](src/EventsHub.Api/README.md)                 | HTTP endpoints for activities and the sample weather forecast |
+| [EventsHub.Application](src/EventsHub.Application/README.md) | MediatR commands, queries and handlers                        |
+| [EventsHub.Domain](src/EventsHub.Domain/README.md)           | Event entity                                                  |
+| [EventsHub.Persistence](src/EventsHub.Persistence/README.md) | EF Core context, migrations and seed data                     |
+| [EventsHub.OpenApi](src/EventsHub.OpenApi/README.md)         | OpenAPI specification and generated C# client                 |
+| [web](web/README.md)                                         | React, Vite, Material UI, MobX and React Query                |
+| [Architecture](docs/Architecture.md)                         | Request flow and project dependencies                         |

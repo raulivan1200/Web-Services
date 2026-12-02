@@ -1,7 +1,7 @@
 info:
   name: Events - Edit - 204
   type: http
-  seq: 5
+  seq: 4
 
 http:
   method: PUT
@@ -11,13 +11,13 @@ http:
     data: |-
       {
         "id": "{{createdEventId}}",
-        "title": "{{$randomCatchPhrase}}",
-        "date": "{{$randomDateFuture}}",
-        "description": "{{$randomLoremParagraph}}",
+        "title": "EventsHub integration test (edited)",
+        "date": "2030-06-15T06:00:00Z",
+        "description": "Created by the Bruno collection.",
         "category": "music",
         "isCancelled": false,
-        "city": "{{$randomCity}}",
-        "venue": "{{$randomStreetName}}",
+        "city": "Aguascalientes",
+        "venue": "Casa de la Cultura",
         "latitude": "21.0997",
         "longitude": "-86.7561"
       }

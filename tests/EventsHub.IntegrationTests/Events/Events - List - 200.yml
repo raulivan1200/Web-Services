@@ -17,11 +17,7 @@ runtime:
         });
 
         test("Response returns an array", function() {
-          const body = res.getBody();
-          expect(body).to.be.an("array");
-          if (body && body.length > 0) {
-            bru.setVar("eventId", body[0].id);
-          }
+          expect(res.getBody()).to.be.an("array");
         });
 
 settings:

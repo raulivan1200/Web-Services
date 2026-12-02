@@ -1,14 +1,14 @@
 info:
   name: Events - Get - 200
   type: http
-  seq: 2
+  seq: 3
 
 http:
   method: GET
   url: "{{baseUrl}}/events/:eventId"
   params:
     - name: eventId
-      value: "{{eventId}}"
+      value: "{{createdEventId}}"
       type: path
   auth: inherit
 
@@ -18,6 +18,13 @@ runtime:
       code: |-
         test("Status code is 200 OK", function() {
           expect(res.getStatus()).to.equal(200);
+        });
+
+        test("The created event has the expected title and UTC date", function() {
+          const event = res.getBody();
+          expect(event.id).to.equal(bru.getVar("createdEventId"));
+          expect(event.title).to.equal("EventsHub integration test");
+          expect(event.date).to.equal("2030-06-15T06:00:00Z");
         });
 
 settings:
